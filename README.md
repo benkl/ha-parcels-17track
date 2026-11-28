@@ -28,8 +28,8 @@
 <td width="52%" valign="top">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-dark.svg">
-  <img src="docs/images/card-light.svg" alt="17TRACK Parcels card" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-dark.png">
+  <img src="docs/images/card-light.png" alt="17TRACK Parcels card" width="100%">
 </picture>
 
 </td>
@@ -333,6 +333,20 @@ python docs/images/generate.py        # regenerate README images
 ```
 
 CI runs **hassfest**, the **HACS validator** and the tests on every push. Issues and pull requests are welcome!
+
+## Part of the benkl cards
+
+Four Home Assistant cards that share one [design language](https://github.com/benkl/benkl-design): the same 4 px grid,
+seven type sizes and Nordic data colours, so they sit together on a dashboard.
+
+| Card | |
+| --- | --- |
+| [Skyscape](https://github.com/benkl/skyscape-weather-card) | Animated, illustrated weather with an hourly and daily information panel |
+| [Pollinator](https://github.com/benkl/pollinator) | Pollen forecast fused from up to six sources, with allergy risk |
+| [Hygrometer](https://github.com/benkl/hygrometer-card) | Temperature and humidity sparklines, one quiet row per room |
+| **Parcels** | 17TRACK parcels with status, notifications and an add form |
+
+[![The four benkl cards side by side](https://raw.githubusercontent.com/benkl/benkl-design/main/docs/images/gallery-light.png)](https://benkl.github.io/benkl-design/)
 
 ## 📜 License & credits
 

@@ -1,4 +1,7 @@
-"""Generate the README images (banner, card preview light/dark, notification preview).
+"""Generate the README images (banner, notification preview, brand icon).
+
+The card previews (card-light.png, card-dark.png) are screenshots of the live
+benkl gallery: https://github.com/benkl/benkl-design
 
 Run:  python docs/images/generate.py
 Icons: Material Design Icons (Apache-2.0), paths in mdi-icons.json.
@@ -32,70 +35,6 @@ def icon(name: str, x: float, y: float, size: float, color: str, opacity: float 
 def text(x, y, s, size, color, weight=400, anchor="start") -> str:
     return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" '
             f'fill="{color}" text-anchor="{anchor}">{escape(s)}</text>')
-
-
-def card(theme: str) -> str:
-    t = THEMES[theme]
-    W, H = 560, 556
-    cx, cy, cw, ch = 24, 24, W - 48, H - 48
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-        '<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%">'
-        f'<feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="{t["shadow"]}"/></filter></defs>',
-        f'<rect width="{W}" height="{H}" rx="20" fill="{t["page"]}"/>',
-        f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="16" fill="{t["card"]}" filter="url(#sh)"/>',
-    ]
-    L = cx + 20
-    R = cx + cw - 20
-    # header
-    parts.append(text(L, cy + 38, "Parcels", 20, t["text"], 600))
-    parts.append(icon("clock-outline", R - 92, cy + 24, 15, t["muted"]))
-    parts.append(text(R - 73, cy + 36, "14:32", 13, t["muted"]))
-    parts.append(icon("refresh", R - 22, cy + 21, 22, t["muted"]))
-    # stats chips
-    x = L
-    for ic, col, n, label in (("truck-delivery-outline", BLUE, 3, "In transit"), ("storefront-outline", ORANGE, 1, "Ready"),
-                              ("alert-circle-outline", RED, 1, "Problems"), ("package-variant-closed-check", GREEN, 2, "Delivered")):
-        w = 46 + len(label) * 6.9 + len(str(n)) * 8
-        parts.append(f'<rect x="{x}" y="{cy + 56}" width="{w:.0f}" height="32" rx="16" fill="{t["chip"]}"/>')
-        parts.append(icon(ic, x + 10, cy + 63, 18, col))
-        parts.append(text(x + 33, cy + 77, str(n), 14, t["text"], 700))
-        parts.append(text(x + 33 + len(str(n)) * 9 + 4, cy + 77, label, 13, t["muted"]))
-        x += w + 8
-    # rows
-    rows = [
-        ("truck-fast-outline", ORANGE, "Headphones", "Out for delivery", "2 hours ago", "Parcel is out for delivery · Frankfurt"),
-        ("storefront-outline", ORANGE, "Book", "Ready for pickup", "yesterday", "Ready at Packstation 123 · Berlin"),
-        ("truck-delivery-outline", BLUE, "Running shoes", "In transit", "5 hours ago", "Arrived at sorting centre · Leipzig"),
-        ("alert-circle-outline", RED, "Phone case", "Problem", "3 days ago", "Address incomplete – contact sender"),
-    ]
-    y = cy + 108
-    for i, (ic, col, name, status, ago, info) in enumerate(rows):
-        if i == 0:
-            parts.append(f'<rect x="{L - 8}" y="{y - 6}" width="{cw - 24}" height="70" rx="12" fill="{t["chip"]}" opacity=".6"/>')
-        parts.append(f'<circle cx="{L + 20}" cy="{y + 28}" r="20" fill="{col}" opacity=".15"/>')
-        parts.append(icon(ic, L + 9, y + 17, 22, col))
-        parts.append(text(L + 54, y + 16, name, 15, t["text"], 600))
-        parts.append(f'<text x="{L + 54}" y="{y + 36}" font-family="{FONT}" font-size="13">'
-                     f'<tspan fill="{col}">{escape(status)}</tspan><tspan fill="{t["muted"]}"> · {escape(ago)}</tspan></text>')
-        parts.append(text(L + 54, y + 54, info, 12.5, t["muted"]))
-        parts.append(icon("open-in-new", R - 18, y + 19, 18, t["muted"]))
-        y += 76
-    # delivered (collapsed)
-    parts.append(icon("chevron-right", L - 2, y + 2, 18, t["muted"]))
-    parts.append(text(L + 20, y + 16, "2 delivered", 13, t["muted"]))
-    # form
-    fy = y + 36
-    parts.append(f'<rect x="{L}" y="{fy}" width="170" height="40" rx="10" fill="{t["input"]}"/>')
-    parts.append(text(L + 12, fy + 25, "Tracking number", 13, t["muted"]))
-    parts.append(f'<rect x="{L + 178}" y="{fy}" width="150" height="40" rx="10" fill="{t["input"]}"/>')
-    parts.append(text(L + 190, fy + 25, "Name (optional)", 13, t["muted"]))
-    bx = L + 336
-    parts.append(f'<rect x="{bx}" y="{fy}" width="{R - bx}" height="40" rx="10" fill="{t["primary"]}"/>')
-    parts.append(icon("plus", bx + 14, fy + 10, 20, t["ontext"]))
-    parts.append(text(bx + 40, fy + 25, "Add", 14, t["ontext"], 600))
-    parts.append("</svg>")
-    return "\n".join(parts)
 
 
 def banner() -> str:
@@ -166,8 +105,6 @@ def brand_icon() -> str:
 
 if __name__ == "__main__":
     (HERE / "banner.svg").write_text(banner(), encoding="utf-8")
-    (HERE / "card-light.svg").write_text(card("light"), encoding="utf-8")
-    (HERE / "card-dark.svg").write_text(card("dark"), encoding="utf-8")
     (HERE / "notifications.svg").write_text(notifications(), encoding="utf-8")
     (HERE / "brand-icon.svg").write_text(brand_icon(), encoding="utf-8")
     print("written:", ", ".join(sorted(p.name for p in HERE.glob("*.svg"))))
