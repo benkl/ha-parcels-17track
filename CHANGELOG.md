@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] – 2026-12-01
+
+### Changed
+- Brand icon without the decorative dots, matching the rest of the benkl logo family.
+
 ## [1.3.1] – 2026-12-01
 
 ### Changed
@@ -46,6 +51,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - HACS README with banner, card and notification previews, full reference, automation examples and FAQ.
 - Issue templates, Dependabot for GitHub Actions, and CI (hassfest, HACS validation, tests).
 
+[1.3.2]: https://github.com/benkl/ha-parcels-17track/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/benkl/ha-parcels-17track/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/benkl/ha-parcels-17track/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/benkl/ha-parcels-17track/compare/v1.1.0...v1.2.0

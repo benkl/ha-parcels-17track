@@ -8,7 +8,4 @@
     <path d="M148.4 127.6L169.6 116.4V196.4L148.4 207.6Z" fill="#fb923c"/>
     <path d="M56 160L84 174.7V188L56 173.3Z" fill="#fdba74"/>
   </g>
-  <g fill="#facc15">
-    <circle cx="214" cy="52" r="9"/><circle cx="228" cy="86" r="6"/><circle cx="196" cy="30" r="5"/>
-  </g>
 </svg>
