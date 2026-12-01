@@ -1,12 +1,19 @@
-# Parcels for 17TRACK
+<p align="center">
+  <img src="custom_components/parcels_17track/brand/icon.png" width="128" height="128" alt="Parcels for 17TRACK logo">
+</p>
 
-Every parcel at a glance in Home Assistant, with a dashboard card, notifications and services, built on the official
-[17TRACK integration](https://www.home-assistant.io/integrations/seventeentrack/).
+<h1 align="center">Parcels for 17TRACK</h1>
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz)
-[![Release](https://img.shields.io/github/v/release/benkl/ha-parcels-17track?sort=semver)](https://github.com/benkl/ha-parcels-17track/releases)
-[![Validate](https://img.shields.io/github/actions/workflow/status/benkl/ha-parcels-17track/validate.yml?label=validate)](https://github.com/benkl/ha-parcels-17track/actions/workflows/validate.yml)
-[![License](https://img.shields.io/github/license/benkl/ha-parcels-17track)](LICENSE)
+<p align="center">
+  Every parcel at a glance in Home Assistant, with a dashboard card, notifications and services, built on the official <a href="https://www.home-assistant.io/integrations/seventeentrack/">17TRACK integration</a>.
+</p>
+
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white" alt="HACS"></a>
+  <a href="https://github.com/benkl/ha-parcels-17track/releases"><img src="https://img.shields.io/github/v/release/benkl/ha-parcels-17track?sort=semver" alt="Release"></a>
+  <a href="https://github.com/benkl/ha-parcels-17track/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/benkl/ha-parcels-17track/validate.yml?label=validate" alt="Validate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/benkl/ha-parcels-17track" alt="License"></a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-dark.png">
