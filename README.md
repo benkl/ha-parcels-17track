@@ -138,6 +138,7 @@ The card is registered automatically, so you don't need to add a resource. Pick 
 type: custom:parcels-17track-card
 entity: sensor.17track_parcels_open_parcels
 title: Parcels          # optional
+icon: mdi:package-variant-closed  # optional – header icon, "" for none
 show_delivered: true    # optional – collapsible list of delivered parcels
 show_add_form: true     # optional – tracking number + name + "Add"
 ```
@@ -146,6 +147,7 @@ show_add_form: true     # optional – tracking number + name + "Add"
 |---|---|---|---|
 | `entity` | entity | **required** | The *Open parcels* sensor of this integration. |
 | `title` | string | – | Card title. |
+| `icon` | icon | `mdi:package-variant-closed` | Icon at the start of the header, like the other benkl cards. `""` hides it. |
 | `show_delivered` | boolean | `true` | Show delivered parcels, folded away. |
 | `show_add_form` | boolean | `true` | Show the add-parcel form. |
 

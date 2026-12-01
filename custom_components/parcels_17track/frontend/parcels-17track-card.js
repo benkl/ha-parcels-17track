@@ -111,7 +111,7 @@ ha-card {
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; } }
 `;
 // </benkl-tokens>
-const CARD_VERSION = "1.2.0";
+const CARD_VERSION = "1.3.0";
 
 // benkl data colours: water = moving, moderate = needs you today, severe = problem, good = done.
 const STATES = {
@@ -151,12 +151,21 @@ const TEXT = {
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+const DEFAULT_ICON = "mdi:package-variant-closed"; // header icon, like Pollinator's flower
+
 class Parcels17TrackCard extends HTMLElement {
   static getConfigForm() {
     return {
       schema: [
         { name: "entity", required: true, selector: { entity: { filter: { integration: DOMAIN, domain: "sensor" } } } },
-        { name: "title", selector: { text: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "title", selector: { text: {} } },
+            { name: "icon", selector: { icon: { placeholder: DEFAULT_ICON } } },
+          ],
+        },
         {
           type: "grid",
           name: "",
@@ -170,6 +179,7 @@ class Parcels17TrackCard extends HTMLElement {
         ({
           entity: "Parcel sensor (Open parcels)",
           title: "Title",
+          icon: "Header icon",
           show_delivered: "Show delivered parcels",
           show_add_form: "Show add-parcel form",
         })[s.name],
@@ -185,7 +195,7 @@ class Parcels17TrackCard extends HTMLElement {
 
   setConfig(config) {
     if (!config || !config.entity) throw new Error("Please choose the 'Open parcels' sensor (entity).");
-    this._config = { show_delivered: true, show_add_form: true, ...config };
+    this._config = { show_delivered: true, show_add_form: true, icon: DEFAULT_ICON, ...config };
     this._built = false;
     this._lastState = undefined;
     if (this._hass) this._render();
@@ -242,6 +252,7 @@ class Parcels17TrackCard extends HTMLElement {
       <style>${BENKL_CSS}
         ha-card { padding: var(--bk-inset-y) var(--bk-inset-x); }
         .bk-head .bk-title:empty { display: none; }
+        .head-icon[hidden] { display: none; }
         .updated { margin-left: auto; display: flex; align-items: center; gap: var(--bk-space-1); --mdc-icon-size: var(--bk-glyph); }
         .bk-icon-btn.spin ha-icon { animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -293,6 +304,7 @@ class Parcels17TrackCard extends HTMLElement {
       </style>
       <ha-card>
         <div class="bk-head">
+          <ha-icon class="head-icon"></ha-icon>
           <div class="bk-title"></div>
           <div class="updated bk-meta"></div>
           <button class="bk-icon-btn refresh" title=""><ha-icon icon="mdi:refresh"></ha-icon></button>
@@ -326,6 +338,9 @@ class Parcels17TrackCard extends HTMLElement {
     const st = this._hass.states[this._config.entity];
 
     root.querySelector(".bk-title").textContent = this._config.title || "";
+    const headIcon = root.querySelector(".head-icon");
+    headIcon.icon = this._config.icon || "";
+    headIcon.hidden = !this._config.icon;
         root.querySelector(".refresh").title = this._t("refresh");
     root.querySelector("input[name=number]").placeholder = this._t("number");
     root.querySelector("input[name=name]").placeholder = this._t("name");
