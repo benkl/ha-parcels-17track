@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] – 2026-12-01
+
+### Changed
+- Shared benkl header rule: 12 px between the header and the summary (was 8), and the refresh button overhangs the 24 px header instead of the card using a negative margin, so the title sits at the same height as in every benkl card.
+- Line height is 1.2 everywhere in the card (no browser default).
+
 ## [1.1.0] – 2026-11-28
 
 ### Changed
@@ -29,5 +35,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - HACS README with banner, card and notification previews, full reference, automation examples and FAQ.
 - Issue templates, Dependabot for GitHub Actions, and CI (hassfest, HACS validation, tests).
 
+[1.2.0]: https://github.com/benkl/ha-parcels-17track/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/benkl/ha-parcels-17track/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/benkl/ha-parcels-17track/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/benkl/ha-parcels-17track/releases/tag/v1.0.0
